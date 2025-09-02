@@ -11,14 +11,14 @@ vk_session = vk_api.VkApi(token=GROUP_TOKEN)
 # Работа с сообщениями
 vk = vk_session.get_api()
 # Работа с Long Poll API
-longpoll = VkBotLongPoll(vk_session, 129741835)
+longpoll = VkBotLongPoll(vk_session, GROUP_ID)
 
 def send_message(user_id, message):
     """Функция для отправки сообщения"""
     vk.messages.send(
         user_id=user_id,
         message=message,
-        random_id=random.randint(0, 2**64)  # random_id должен быть уникальным для каждого сообщения
+        random_id=random.getrandbits(64)  # Обязательный параметр!
     )
 
 # Основной цикл бота
